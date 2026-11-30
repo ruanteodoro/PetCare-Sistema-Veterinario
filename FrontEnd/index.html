@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare - Sistema de Gestão Veterinária</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Menu lateral -->
+        <aside class="sidebar">
+            <h2>🐾PetCare</h2>
+
+            <nav>
+                <a href="#" onclick="mostrarSecao('inicio')">Início</a>
+                <a href="#" onclick="mostrarSecao('tutores')">Tutores</a>
+                <a href="#" onclick="mostrarSecao('animais')">Animais</a>
+                <a href="#" onclick="mostrarSecao('veterinarios')">Veterinários</a>
+                <a href="#" onclick="mostrarSecao('consultas')">Consultas</a>
+                <a href="#" onclick="mostrarSecao('prontuarios')">Prontuários</a>
+                <a href="#" onclick="mostrarSecao('vacinas')">Vacinas</a>
+                <a href="#" onclick="mostrarSecao('servicos')">Serviços</a>
+                <a href="#" onclick="mostrarSecao('pagamentos')">Pagamentos</a>
+                <a href="#" onclick="mostrarSecao('relatorios')">Relatórios</a>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="conteudo">
+
+            
+<section id="inicio" class="secao">
+    <h1>Dashboard</h1>
+    <p>Bem-vindo ao PetCare! Confira o resumo da clínica veterinária.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total de Tutores</h3>
+            <p id="totalTutores">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total de Animais</h3>
+            <p id="totalAnimais">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total de Veterinários</h3>
+            <p id="totalVeterinarios">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total de Consultas</h3>
+            <p id="totalConsultas">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total de Pagamentos</h3>
+            <p id="totalPagamentos">0</p>
+        </div>
+
+    </div>
+
+    <div class="tabela-container">
+        <h2>Resumo do Sistema</h2>
+        <p id="resumoDashboard">
+            Carregando informações...
+        </p>
+    </div>
+
+<div class="tabela-container">
+    <h2>Últimas Consultas</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Animal</th>
+                <th>Data da Consulta</th>
+                <th>Motivo</th>
+                <th>Diagnóstico</th>
+            </tr>
+        </thead>
+
+        <tbody id="ultimasConsultas">
+        </tbody>
+    </table>
+</div>
+
+</section>
+
+
+            <section id="inicio" class="secao">
+                <h1>Bem-vindo ao PetCare!</h1>
+                <p>Sistema de Gestão Veterinária</p>
+
+                <div class="cards">
+                    <div class="card">
+                        <h3>Tutores cadastrados</h3>
+                        <p>125</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Animais cadastrados</h3>
+                        <p>180</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Consultas hoje</h3>
+                        <p>12</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Veterinários</h3>
+                        <p>08</p>
+                    </div>
+                </div>
+            </section>
+
+           
+<section id="tutores" class="secao" hidden>
+
+    <h1>Cadastro de Tutores</h1>
+    <p>Gerencie os tutores cadastrados na clínica.</p>
+
+    <div class="formulario">
+
+        <h2>Novo Tutor</h2>
+
+        <form id="formTutor">
+
+            <div class="campo">
+                <label for="nomeTutor">Nome completo</label>
+                <input type="text" id="nomeTutor"
+                    placeholder="Digite o nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="emailTutor">E-mail</label>
+                <input type="email" id="emailTutor"
+                    placeholder="Digite o e-mail" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefoneTutor">Telefone</label>
+                <input type="text" id="telefoneTutor"
+                    placeholder="Digite o telefone" required>
+            </div>
+
+            <div class="campo">
+                <label for="enderecoTutor">Endereço</label>
+                <input type="text" id="enderecoTutor"
+                    placeholder="Digite o endereço" required>
+            </div>
+
+            <button type="submit">Cadastrar Tutor</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+
+        </form>
+    </div>
+
+    <div class="tabela-container">
+
+        <h2>Tutores Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Endereço</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaTutores">
+            </tbody>
+        </table>
+
+    </div>
+
+    <p id="mensagemTutor"></p>
+
+</section>
+
+
+           
+<section id="animais" class="secao" hidden>
+
+    <h1>Cadastro de Animais</h1>
+    <p>Gerencie os animais cadastrados na clínica.</p>
+
+    <div class="formulario">
+
+        <h2>Novo Animal</h2>
+
+        <form id="formAnimal">
+
+            <div class="campo">
+                <label for="nomeAnimal">Nome do animal</label>
+                <input type="text" id="nomeAnimal"
+                    placeholder="Digite o nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="especieAnimal">Espécie</label>
+                <input type="text" id="especieAnimal"
+                    placeholder="Ex.: Cachorro, Gato" required>
+            </div>
+
+            <div class="campo">
+                <label for="racaAnimal">Raça</label>
+                <input type="text" id="racaAnimal"
+                    placeholder="Digite a raça">
+            </div>
+
+            <div class="campo">
+                <label for="dataNascimentoAnimal">Data de nascimento</label>
+                <input type="date" id="dataNascimentoAnimal" required>
+            </div>
+
+            <div class="campo">
+                <label for="sexoAnimal">Sexo</label>
+                <select id="sexoAnimal" required>
+                    <option value="">Selecione</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Fêmea">Fêmea</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="tutorAnimal">Tutor responsável</label>
+                <select id="tutorAnimal" required>
+                    <option value="">Selecione o tutor</option>
+                </select>
+            </div>
+
+            <button type="submit">Cadastrar Animal</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+
+        </form>
+    </div>
+
+    <div class="tabela-container">
+
+        <h2>Animais Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Espécie</th>
+                    <th>Raça</th>
+                    <th>Sexo</th>
+                    <th>Tutor</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaAnimais"></tbody>
+        </table>
+
+    </div>
+
+    <p id="mensagemAnimal"></p>
+
+</section>
+
+
+           
+<section id="veterinarios" class="secao" hidden>
+
+    <h1>Cadastro de Veterinários</h1>
+    <p>Gerencie os veterinários cadastrados na clínica.</p>
+
+    <div class="formulario">
+        <h2>Novo Veterinário</h2>
+
+        <form id="formVeterinario">
+
+            <div class="campo">
+                <label for="nomeVeterinario">Nome completo</label>
+                <input type="text" id="nomeVeterinario"
+                    placeholder="Digite o nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="crmvVeterinario">CRMV</label>
+                <input type="text" id="crmvVeterinario"
+                    placeholder="Digite o registro profissional" required>
+            </div>
+
+            <div class="campo">
+                <label for="emailVeterinario">E-mail</label>
+                <input type="email" id="emailVeterinario"
+                    placeholder="Digite o e-mail" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefoneVeterinario">Telefone</label>
+                <input type="text" id="telefoneVeterinario"
+                    placeholder="Digite o telefone" required>
+            </div>
+
+            <div class="campo">
+                <label for="especialidadeVeterinario">Especialidade</label>
+                <input type="text" id="especialidadeVeterinario"
+                    placeholder="Digite a especialidade" required>
+            </div>
+
+            <button type="submit">Cadastrar Veterinário</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+
+        </form>
+    </div>
+
+    <div class="tabela-container">
+        <h2>Veterinários Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CRMV</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Especialidade</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaVeterinarios"></tbody>
+        </table>
+    </div>
+
+    <p id="mensagemVeterinario"></p>
+
+</section>
+>
+
+           
+<section id="consultas" class="secao" hidden>
+
+    <h1>Cadastro de Consultas</h1>
+    <p>Gerencie as consultas veterinárias da clínica.</p>
+
+    <div class="formulario">
+        <h2>Nova Consulta</h2>
+
+        <form id="formConsulta">
+
+            <div class="campo">
+                <label for="animalConsulta">Animal</label>
+                <select id="animalConsulta" required>
+                    <option value="">Selecione o animal</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="dataConsulta">Data e horário</label>
+                <input type="datetime-local" id="dataConsulta" required>
+            </div>
+
+            <div class="campo">
+                <label for="motivoConsulta">Motivo da consulta</label>
+                <input type="text" id="motivoConsulta"
+                    placeholder="Digite o motivo" required>
+            </div>
+
+            <div class="campo">
+                <label for="diagnosticoConsulta">Diagnóstico</label>
+                <input type="text" id="diagnosticoConsulta"
+                    placeholder="Digite o diagnóstico">
+            </div>
+
+            <div class="campo">
+                <label for="tratamentoConsulta">Tratamento</label>
+                <input type="text" id="tratamentoConsulta"
+                    placeholder="Digite o tratamento">
+            </div>
+
+            <button type="submit">Cadastrar Consulta</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+
+        </form>
+    </div>
+
+    <div class="tabela-container">
+        <h2>Consultas Cadastradas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Animal</th>
+                    <th>Data</th>
+                    <th>Motivo</th>
+                    <th>Diagnóstico</th>
+                    <th>Tratamento</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaConsultas"></tbody>
+        </table>
+    </div>
+
+    <p id="mensagemConsulta"></p>
+
+</section>
+
+
+           
+<section id="prontuarios" class="secao" hidden>
+
+    <h1>Prontuários</h1>
+    <p>Gerencie o histórico clínico dos animais.</p>
+
+    <div class="formulario">
+        <h2>Novo Prontuário</h2>
+
+        <form id="formProntuario">
+
+            <div class="campo">
+                <label for="animalProntuario">Animal</label>
+                <select id="animalProntuario" required>
+                    <option value="">Selecione o animal</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="dataRegistro">Data do registro</label>
+                <input type="datetime-local" id="dataRegistro" required>
+            </div>
+
+            <div class="campo">
+                <label for="descricaoProntuario">Descrição</label>
+                <input type="text" id="descricaoProntuario"
+                    placeholder="Descreva o atendimento" required>
+            </div>
+
+            <div class="campo">
+                <label for="diagnosticoProntuario">Diagnóstico</label>
+                <input type="text" id="diagnosticoProntuario"
+                    placeholder="Digite o diagnóstico">
+            </div>
+
+            <div class="campo">
+                <label for="tratamentoProntuario">Tratamento</label>
+                <input type="text" id="tratamentoProntuario"
+                    placeholder="Digite o tratamento">
+            </div>
+
+            <div class="campo">
+                <label for="observacoesProntuario">Observações</label>
+                <input type="text" id="observacoesProntuario"
+                    placeholder="Informações adicionais">
+            </div>
+
+            <button type="submit">Cadastrar Prontuário</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+
+        </form>
+    </div>
+
+    <div class="tabela-container">
+        <h2>Prontuários Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Animal</th>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Diagnóstico</th>
+                    <th>Tratamento</th>
+                    <th>Observações</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaProntuarios"></tbody>
+        </table>
+    </div>
+
+    <p id="mensagemProntuario"></p>
+
+</section>
+
+
+            
+<section id="vacinas" class="secao" hidden>
+
+    <h1>Cadastro de Vacinas</h1>
+    <p>Gerencie as vacinas aplicadas aos animais da clínica.</p>
+
+    <div class="formulario">
+        <h2>Nova Vacina</h2>
+
+        <form id="formVacina">
+
+            <div class="campo">
+                <label for="animalVacina">Animal</label>
+                <select id="animalVacina" required>
+                    <option value="">Selecione o animal</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="nomeVacina">Nome da vacina</label>
+                <input type="text" id="nomeVacina"
+                    placeholder="Digite o nome da vacina" required>
+            </div>
+
+            <div class="campo">
+                <label for="dataAplicacao">Data de aplicação</label>
+                <input type="date" id="dataAplicacao" required>
+            </div>
+
+            <div class="campo">
+                <label for="dataProximaDose">Próxima dose</label>
+                <input type="date" id="dataProximaDose">
+            </div>
+
+            <div class="campo">
+                <label for="veterinarioResponsavel">Veterinário responsável</label>
+                <input type="text" id="veterinarioResponsavel"
+                    placeholder="Digite o nome do veterinário" required>
+            </div>
+
+            <div class="campo">
+                <label for="observacoesVacina">Observações</label>
+                <input type="text" id="observacoesVacina"
+                    placeholder="Informações adicionais">
+            </div>
+
+            <button type="submit">Cadastrar Vacina</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+
+        </form>
+    </div>
+
+    <div class="tabela-container">
+        <h2>Vacinas Cadastradas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Animal</th>
+                    <th>Vacina</th>
+                    <th>Aplicação</th>
+                    <th>Próxima dose</th>
+                    <th>Veterinário</th>
+                    <th>Observações</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaVacinas"></tbody>
+        </table>
+    </div>
+
+    <p id="mensagemVacina"></p>
+
+</section>
+
+
+           
+<section id="servicos" class="secao" hidden>
+    <h1>Cadastro de Serviços</h1>
+    <p>Gerencie os serviços oferecidos pela clínica.</p>
+
+    <div class="formulario">
+        <h2>Novo Serviço</h2>
+
+        <form id="formServico">
+            <div class="campo">
+                <label for="nomeServico">Nome do serviço</label>
+                <input type="text" id="nomeServico"
+                       placeholder="Digite o nome do serviço" required>
+            </div>
+
+            <div class="campo">
+                <label for="descricaoServico">Descrição</label>
+                <input type="text" id="descricaoServico"
+                       placeholder="Descreva o serviço" required>
+            </div>
+
+            <div class="campo">
+                <label for="precoServico">Preço (R$)</label>
+                <input type="number" id="precoServico"
+                       step="0.01" min="0" required>
+            </div>
+
+            <div class="campo">
+                <label for="duracaoServico">Duração (minutos)</label>
+                <input type="number" id="duracaoServico"
+                       min="1" required>
+            </div>
+
+            <button type="submit">Cadastrar Serviço</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+        </form>
+    </div>
+
+    <div class="tabela-container">
+        <h2>Serviços Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Preço</th>
+                    <th>Duração</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaServicos"></tbody>
+        </table>
+    </div>
+
+    <p id="mensagemServico"></p>
+</section>
+
+
+            
+<section id="pagamentos" class="secao" hidden>
+    <h1>Cadastro de Pagamentos</h1>
+    <p>Gerencie os pagamentos realizados pelos tutores.</p>
+
+    <div class="formulario">
+        <h2>Novo Pagamento</h2>
+
+        <form id="formPagamento">
+            <div class="campo">
+                <label for="tutorPagamento">Tutor</label>
+                <select id="tutorPagamento" required>
+                    <option value="">Selecione o tutor</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="valorPagamento">Valor (R$)</label>
+                <input type="number" id="valorPagamento"
+                       step="0.01" min="0.01" required>
+            </div>
+
+            <div class="campo">
+                <label for="dataPagamento">Data do pagamento</label>
+                <input type="datetime-local" id="dataPagamento" required>
+            </div>
+
+            <div class="campo">
+                <label for="formaPagamento">Forma de pagamento</label>
+                <select id="formaPagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão de crédito">Cartão de crédito</option>
+                    <option value="Cartão de débito">Cartão de débito</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="statusPagamento">Status</label>
+                <select id="statusPagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="Pago">Pago</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="descricaoPagamento">Descrição</label>
+                <input type="text" id="descricaoPagamento"
+                       placeholder="Descreva o pagamento" required>
+            </div>
+
+            <button type="submit">Cadastrar Pagamento</button>
+            <button type="reset" class="botao-limpar">Limpar</button>
+        </form>
+    </div>
+
+    <div class="tabela-container">
+        <h2>Pagamentos Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tutor</th>
+                    <th>Valor</th>
+                    <th>Data</th>
+                    <th>Forma de pagamento</th>
+                    <th>Status</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="listaPagamentos"></tbody>
+        </table>
+    </div>
+
+    <p id="mensagemPagamento"></p>
+</section>
+
+
+<section id="relatorios" class="secao" hidden>
+    <h1>Relatórios e Indicadores</h1>
+    <p>Consulte informações e indicadores da clínica veterinária.</p>
+
+    <div class="formulario">
+        <h2>Filtros do Relatório</h2>
+
+        <div class="campo">
+            <label for="tipoRelatorio">Tipo de relatório</label>
+            <select id="tipoRelatorio">
+                <option value="tutores">Tutores cadastrados</option>
+                <option value="animais">Animais cadastrados</option>
+                <option value="consultas">Consultas realizadas</option>
+                <option value="pagamentos">Pagamentos</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="dataInicialRelatorio">Data inicial</label>
+            <input type="date" id="dataInicialRelatorio">
+        </div>
+
+        <div class="campo">
+            <label for="dataFinalRelatorio">Data final</label>
+            <input type="date" id="dataFinalRelatorio">
+        </div>
+
+        <button type="button" onclick="gerarRelatorio()">
+            Gerar Relatório
+        </button>
+
+        <button type="button" onclick="imprimirRelatorio()">
+            Imprimir / Salvar PDF
+        </button>
+    </div>
+
+    <div class="tabela-container">
+        <h2>Resultado do Relatório</h2>
+
+        <p id="resumoRelatorio"></p>
+
+        <table>
+            <thead id="cabecalhoRelatorio"></thead>
+            <tbody id="listaRelatorio"></tbody>
+        </table>
+    </div>
+
+    <p id="mensagemRelatorio"></p>
+</section>
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
