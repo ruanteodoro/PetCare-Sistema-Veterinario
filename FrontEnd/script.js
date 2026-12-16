@@ -1,6 +1,6 @@
 
 // Endereço da API PetCare
-const API_URL = "https://localhost:7131/api";
+const API_URL = "https://petcare-api-temk.onrender.com/api";
 
 // Navegação entre as telas do PetCare
 
@@ -34,8 +34,9 @@ function mostrarSecao(nomeSecao) {
         relatorios: "Relatórios e Indicadores"
     };
 
-    document.getElementById("tituloPagina").textContent =
-        titulos[nomeSecao] || "PetCare";
+   document.getElementById("tituloPagina").textContent =
+    titulos[nomeSecao] || "PetCare";
+}
 
 
 // Elementos da tela de tutores
@@ -55,6 +56,8 @@ window.carregarTutores = async function() {
         }
 
         const tutores = await resposta.json();
+
+        console.log("Tutores recebidos da API:", tutores);
 
         listaTutores.innerHTML = "";
 
@@ -141,7 +144,7 @@ formTutor.addEventListener("submit", async function(event) {
 // Carregar tutores ao abrir a página
 carregarTutores();
 
-}
+
 
 // Disponibilizar a função para o botão Editar
 window.editarTutor = async function(id) {
@@ -1816,6 +1819,10 @@ tabelaConsultas.innerHTML = `
 };
 
 carregarDashboard();
+
+document.addEventListener("DOMContentLoaded", function () {
+    window.carregarTutores();
+});
 
  
 
